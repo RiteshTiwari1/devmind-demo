@@ -14,8 +14,9 @@ def convert_currency(amount, from_currency, to_currency):
     return amount * (rate_to / rate_from)
 
 def process_payment(user_id, amount, currency, card_number):
-    # bug: logging card number is a PCI violation
-    print(f"Processing payment for user {user_id}: {amount} {currency}, card: {card_number}")
+    # PCI DSS: Never log full card numbers — only last 4 digits allowed
+    masked_card = f"****{card_number[-4:]}" if card_number else "****"
+    print(f"Processing payment for user {user_id}: {amount} {currency}, card: {masked_card}")
 
     converted = convert_currency(amount, currency, "USD")
 
