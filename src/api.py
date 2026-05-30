@@ -1,12 +1,15 @@
 from flask import Flask, request, jsonify
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from auth import login, require_auth
 from payment import process_payment, get_payment_history
 
 app = Flask(__name__)
 
-# bug: no rate limiting on any endpoint
+limiter = Limiter(get_remote_address, app=app, default_limits=[])
 
 @app.route("/api/login", methods=["POST"])
+@limiter.limit("5 per minute")
 def login_route():
     data = request.get_json()
     email = data.get("email")
