@@ -8,7 +8,7 @@ SECRET_KEY = "hardcoded-secret-123"  # bug: should be env var
 
 def validate_email(email):
     # bug: regex doesn't handle +, ., special chars properly
-    pattern = r'^[a-z]+@[a-z]+\.[a-z]+$'
+    pattern = r'^[a-z+]+@[a-z]+\.[a-z]+$'
     return re.match(pattern, email) is not None
 
 def generate_token(user_id, email):
